@@ -373,6 +373,18 @@ button {
   color: var(--amber-bright);
 }
 
+.q-chip .q-cnt {
+  margin-left: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.72;
+}
+
+.q-chip.active .q-cnt {
+  opacity: 0.85;
+  font-weight: 700;
+}
+
 /* =========================================================
    Main Content & Inline Filter Summary
    ========================================================= */
@@ -1577,21 +1589,103 @@ mark.hl {
     return n;
   }
 
-  // Render Bottom Sheet Options
-  function renderSheetOptions() {
-    var tierHtml = '<button type="button" class="sheet-opt' + (state.tier === "all" ? " active" : "") + '" data-sheet-tier="all">全部 <span class="opt-cnt">' + ITEMS.length + "</span></button>";
+  var DEFAULT_QUICK_HTML =
+    '<button type="button" class="q-chip active" data-quick="all">全部</button>' +
+    '<button type="button" class="q-chip" data-quick="region:广东">广东</button>' +
+    '<button type="button" class="q-chip" data-quick="tier:一线">一线</button>' +
+    '<button type="button" class="q-chip" data-quick="tier:二线">二线</button>' +
+    '<button type="button" class="q-chip" data-quick="region:江西">江西</button>' +
+    '<button type="button" class="q-chip" data-quick="region:山东">山东</button>' +
+    '<button type="button" class="q-chip" data-quick="region:福建">福建</button>' +
+    '<button type="button" class="q-chip" data-quick="region:四川">四川</button>' +
+    '<button type="button" class="q-chip" data-quick="region:海外">海外</button>' +
+    '<button type="button" class="q-chip q-more" id="quick-more-btn" data-quick="more">更多筛选 ▾</button>';
+
+  var currentFacetState = {
+    isSearching: false,
+    total: ITEMS.length,
+    tierCounts: TIER_COUNTS,
+    regionCounts: REGION_COUNTS,
+    regionList: REGION_LIST
+  };
+
+  function sortRegionKeys(countsMap) {
+    return Object.keys(countsMap).sort(function (a, b) {
+      if (a === "广东") return -1;
+      if (b === "广东") return 1;
+      if (a === "其他") return 1;
+      if (b === "其他") return -1;
+      var diff = (countsMap[b] || 0) - (countsMap[a] || 0);
+      if (diff !== 0) return diff;
+      return a.localeCompare(b, "zh-CN");
+    });
+  }
+
+  function renderQuickStrip() {
+    if (!currentFacetState.isSearching) {
+      quickStripEl.innerHTML = DEFAULT_QUICK_HTML;
+      return;
+    }
+
+    var html =
+      '<button type="button" class="q-chip" data-quick="all">全部 <span class="q-cnt">' +
+      currentFacetState.total +
+      "</span></button>";
+
+    var shownTiers = 0;
     for (var i = 0; i < TIER_ORDER.length; i++) {
       var tn = TIER_ORDER[i];
-      var cnt = TIER_COUNTS[tn] || 0;
+      var tcnt = currentFacetState.tierCounts[tn] || 0;
+      if (tcnt > 0) {
+        shownTiers++;
+        html +=
+          '<button type="button" class="q-chip" data-quick="tier:' + escapeHtml(tn) + '">' +
+          escapeHtml(tn) + ' <span class="q-cnt">' + tcnt + "</span></button>";
+      }
+    }
+
+    var regs = currentFacetState.regionList;
+    var maxInlineRegions = 10;
+    var showMore = regs.length > maxInlineRegions;
+    var limitRegs = showMore ? maxInlineRegions : regs.length;
+    for (var j = 0; j < limitRegs; j++) {
+      var rn = regs[j];
+      var rcnt = currentFacetState.regionCounts[rn] || 0;
+      if (rcnt > 0) {
+        html +=
+          '<button type="button" class="q-chip" data-quick="region:' + escapeHtml(rn) + '">' +
+          escapeHtml(rn) + ' <span class="q-cnt">' + rcnt + "</span></button>";
+      }
+    }
+
+    if (showMore) {
+      html += '<button type="button" class="q-chip q-more" id="quick-more-btn" data-quick="more">更多筛选 ▾</button>';
+    }
+
+    quickStripEl.innerHTML = html;
+  }
+
+  // Render Bottom Sheet Options
+  function renderSheetOptions() {
+    var fs = currentFacetState;
+    sheetRegionCount.textContent = fs.isSearching
+      ? ("匹配 " + fs.regionList.length + " 个产区")
+      : ("共 " + fs.regionList.length + " 个产区");
+
+    var tierHtml = '<button type="button" class="sheet-opt' + (state.tier === "all" ? " active" : "") + '" data-sheet-tier="all">全部 <span class="opt-cnt">' + fs.total + "</span></button>";
+    for (var i = 0; i < TIER_ORDER.length; i++) {
+      var tn = TIER_ORDER[i];
+      var cnt = fs.tierCounts[tn] || 0;
       if (!cnt) continue;
       tierHtml += '<button type="button" class="sheet-opt' + (state.tier === tn ? " active" : "") + '" data-sheet-tier="' + escapeHtml(tn) + '">' + escapeHtml(tn) + ' <span class="opt-cnt">' + cnt + "</span></button>";
     }
     sheetTierGrid.innerHTML = tierHtml;
 
-    var regHtml = '<button type="button" class="sheet-opt' + (state.region === "all" ? " active" : "") + '" data-sheet-region="all">全部 <span class="opt-cnt">' + ITEMS.length + "</span></button>";
-    for (var j = 0; j < REGION_LIST.length; j++) {
-      var rn = REGION_LIST[j];
-      var rcnt = REGION_COUNTS[rn] || 0;
+    var regHtml = '<button type="button" class="sheet-opt' + (state.region === "all" ? " active" : "") + '" data-sheet-region="all">全部 <span class="opt-cnt">' + fs.total + "</span></button>";
+    for (var j = 0; j < fs.regionList.length; j++) {
+      var rn = fs.regionList[j];
+      var rcnt = fs.regionCounts[rn] || 0;
+      if (!rcnt) continue;
       regHtml += '<button type="button" class="sheet-opt' + (state.region === rn ? " active" : "") + '" data-sheet-region="' + escapeHtml(rn) + '">' + escapeHtml(rn) + ' <span class="opt-cnt">' + rcnt + "</span></button>";
     }
     sheetRegionGrid.innerHTML = regHtml;
@@ -1625,7 +1719,8 @@ mark.hl {
 
     searchClear.classList.toggle("visible", state.query.length > 0);
 
-    // Sync quick strip active state
+    // Rebuild quick strip dynamically for current search state, then sync active state
+    renderQuickStrip();
     var chips = quickStripEl.querySelectorAll(".q-chip");
     var anyQuickMatched = false;
     for (var k = 0; k < chips.length; k++) {
@@ -1645,7 +1740,10 @@ mark.hl {
     }
 
     var isCustomFilter = activeCnt > 0 && !anyQuickMatched;
-    quickMoreBtn.classList.toggle("active", isCustomFilter);
+    var moreBtn = quickStripEl.querySelector("#quick-more-btn");
+    if (moreBtn) {
+      moreBtn.classList.toggle("active", isCustomFilter);
+    }
 
     // Active filter tags in status bar
     var tagsHtml = "";
@@ -1661,7 +1759,8 @@ mark.hl {
     activeTagsEl.innerHTML = tagsHtml;
   }
 
-  function getFilteredItems(tokens) {
+  function getSearchMatches(tokens) {
+    if (!tokens.length) return ITEMS;
     var normTokens = [];
     for (var nt = 0; nt < tokens.length; nt++) {
       normTokens.push(normalizeSearch(tokens[nt]));
@@ -1669,22 +1768,29 @@ mark.hl {
     var out = [];
     for (var i = 0; i < ITEMS.length; i++) {
       var it = ITEMS[i];
+      var hay = it._search;
+      var normHay = it._normSearch;
+      var ok = true;
+      for (var t = 0; t < tokens.length; t++) {
+        var term = tokens[t];
+        var normTerm = normTokens[t];
+        if (hay.indexOf(term) === -1 && (!normTerm || normHay.indexOf(normTerm) === -1)) {
+          ok = false;
+          break;
+        }
+      }
+      if (ok) out.push(it);
+    }
+    return out;
+  }
+
+  function applyFacetFilters(items) {
+    if (state.region === "all" && state.tier === "all") return items;
+    var out = [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
       if (state.region !== "all" && it.primaryRegion !== state.region) continue;
       if (state.tier !== "all" && it.tier !== state.tier) continue;
-      if (tokens.length > 0) {
-        var hay = it._search;
-        var normHay = it._normSearch;
-        var ok = true;
-        for (var t = 0; t < tokens.length; t++) {
-          var term = tokens[t];
-          var normTerm = normTokens[t];
-          if (hay.indexOf(term) === -1 && (!normTerm || normHay.indexOf(normTerm) === -1)) {
-            ok = false;
-            break;
-          }
-        }
-        if (!ok) continue;
-      }
       out.push(it);
     }
     return out;
@@ -1959,7 +2065,42 @@ mark.hl {
     var tokens = q ? q.split(/\s+/).filter(Boolean) : [];
     var regex = buildHighlighter(tokens);
 
-    var filtered = getFilteredItems(tokens);
+    var searchMatches = getSearchMatches(tokens);
+    if (tokens.length > 0) {
+      var mTierCounts = Object.create(null);
+      var mRegionCounts = Object.create(null);
+      for (var m = 0; m < searchMatches.length; m++) {
+        var mit = searchMatches[m];
+        var mtr = mit.tier || "三线";
+        var mpr = mit.primaryRegion || "其他";
+        mTierCounts[mtr] = (mTierCounts[mtr] || 0) + 1;
+        mRegionCounts[mpr] = (mRegionCounts[mpr] || 0) + 1;
+      }
+      currentFacetState = {
+        isSearching: true,
+        total: searchMatches.length,
+        tierCounts: mTierCounts,
+        regionCounts: mRegionCounts,
+        regionList: sortRegionKeys(mRegionCounts)
+      };
+      // Auto-reset stale sub-filter if it has 0 hits in current search matches
+      if (state.tier !== "all" && !(mTierCounts[state.tier] > 0)) {
+        state.tier = "all";
+      }
+      if (state.region !== "all" && !(mRegionCounts[state.region] > 0)) {
+        state.region = "all";
+      }
+    } else {
+      currentFacetState = {
+        isSearching: false,
+        total: ITEMS.length,
+        tierCounts: TIER_COUNTS,
+        regionCounts: REGION_COUNTS,
+        regionList: REGION_LIST
+      };
+    }
+
+    var filtered = applyFacetFilters(searchMatches);
     var brandCount = 0;
     for (var i = 0; i < filtered.length; i++) {
       brandCount += Array.isArray(filtered[i].brands) ? filtered[i].brands.length : 0;
