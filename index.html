@@ -151,54 +151,6 @@ button {
   flex-shrink: 0;
 }
 
-.filter-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: 32px;
-  padding: 0 10px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
-  background: var(--card);
-  color: var(--text-sub);
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
-}
-
-.filter-btn svg {
-  width: 13px;
-  height: 13px;
-  flex-shrink: 0;
-}
-
-.filter-btn.has-filter {
-  border-color: var(--amber-border);
-  background: var(--amber-soft);
-  color: var(--amber-bright);
-}
-
-.filter-badge {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  min-width: 16px;
-  height: 16px;
-  padding: 0 4px;
-  border-radius: 999px;
-  background: var(--amber);
-  color: #0c0c0e;
-  font-size: 10.5px;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.filter-badge.visible {
-  display: inline-flex;
-}
-
 /* Segmented View Toggle */
 .view-toggle {
   display: inline-flex;
@@ -1299,13 +1251,6 @@ mark.hl {
         <span class="count-pill" id="count-pill"></span>
       </div>
       <div class="hdr-right">
-        <button type="button" class="filter-btn" id="open-filter-btn" aria-haspopup="dialog" aria-controls="filter-sheet">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
-          </svg>
-          <span>筛选</span>
-          <span class="filter-badge" id="filter-badge"></span>
-        </button>
         <div class="view-toggle" id="view-toggle" role="group" aria-label="视图切换">
           <button type="button" class="view-btn active" data-view="card">卡片</button>
           <button type="button" class="view-btn" data-view="list">列表</button>
@@ -1487,8 +1432,6 @@ mark.hl {
 
   // DOM refs
   var countPillEl = document.getElementById("count-pill");
-  var openFilterBtn = document.getElementById("open-filter-btn");
-  var filterBadgeEl = document.getElementById("filter-badge");
   var viewToggleEl = document.getElementById("view-toggle");
   var searchInput = document.getElementById("search-input");
   var searchClear = document.getElementById("search-clear");
@@ -1708,9 +1651,6 @@ mark.hl {
     countPillEl.textContent = filteredCount + "家";
 
     var activeCnt = getActiveFilterCount();
-    openFilterBtn.classList.toggle("has-filter", activeCnt > 0);
-    filterBadgeEl.classList.toggle("visible", activeCnt > 0);
-    filterBadgeEl.textContent = activeCnt > 0 ? String(activeCnt) : "";
 
     var vBtns = viewToggleEl.querySelectorAll(".view-btn");
     for (var i = 0; i < vBtns.length; i++) {
@@ -2214,7 +2154,6 @@ mark.hl {
     }
   });
 
-  openFilterBtn.addEventListener("click", openSheet);
   sheetBackdrop.addEventListener("click", closeSheet);
   sheetCloseBtn.addEventListener("click", closeSheet);
 
