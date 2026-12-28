@@ -3,40 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>佛山瓷砖资料大全 · 品牌与产地速查</title>
+<meta name="theme-color" content="#0c0c0e">
+<meta name="format-detection" content="telephone=no">
+<title>沃捷资料大全</title>
 <style>
 :root {
   --bg: #0c0c0e;
-  --bg-elev: #121215;
+  --bg-elev: #121216;
   --card: #161619;
-  --card-hover: #1b1b20;
-  --surface: #1f1f25;
-  --border: #26262d;
-  --border-strong: #34343f;
+  --card-hover: #1c1c21;
+  --surface: #1f1f26;
+  --border: #25252d;
+  --border-strong: #343440;
   --text: #f4f4f6;
-  --text-sub: #b4b4c0;
-  --text-muted: #7c7c8a;
+  --text-sub: #b8b8c5;
+  --text-muted: #828292;
   --amber: #f59e0b;
   --amber-bright: #fbbf24;
   --amber-soft: rgba(245, 158, 11, 0.14);
   --amber-border: rgba(245, 158, 11, 0.38);
-  --t2-bg: rgba(251, 191, 36, 0.08);
-  --t2-fg: #e2c58a;
-  --t2-bd: rgba(226, 197, 138, 0.28);
+  --t2-bg: rgba(251, 191, 36, 0.09);
+  --t2-fg: #e6ca8d;
+  --t2-bd: rgba(230, 202, 141, 0.30);
   --t3-bg: rgba(148, 163, 184, 0.10);
   --t3-fg: #cbd5e1;
   --t3-bd: rgba(148, 163, 184, 0.25);
-  --t4-bg: rgba(113, 113, 122, 0.14);
+  --t4-bg: rgba(113, 113, 122, 0.15);
   --t4-fg: #a1a1aa;
-  --t4-bd: rgba(113, 113, 122, 0.30);
-  --radius: 12px;
-  --radius-sm: 8px;
+  --t4-bd: rgba(113, 113, 122, 0.32);
+  --radius: 14px;
+  --radius-sm: 9px;
   --font-sans: "MiSans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
 }
 
 *, *::before, *::after {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html {
@@ -45,7 +48,7 @@ html {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -54,9 +57,21 @@ body {
   color: var(--text);
   line-height: 1.5;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
-/* Sticky Top Navigation & Filter Header */
+body.sheet-open {
+  overflow: hidden;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* =========================================================
+   Ultra-Compact Mobile-First Sticky Header (<= 145px on 390x844)
+   ========================================================= */
 .topbar {
   position: sticky;
   top: 0;
@@ -65,88 +80,168 @@ body {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
+  padding-top: env(safe-area-inset-top);
 }
 
 .topbar-inner {
-  max-width: 1480px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 14px 20px 12px;
+  padding: 8px 12px 7px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 7px;
 }
 
-.header-row {
+/* Row 1: Title + Count Pill | Filter + View Toggle */
+.hdr-row1 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+  gap: 8px;
+  height: 36px;
 }
 
-.brand-title-wrap {
+.hdr-left {
   display: flex;
-  align-items: baseline;
-  gap: 12px;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.title-accent {
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--amber-bright), var(--amber));
+  flex-shrink: 0;
 }
 
 .site-title {
   margin: 0;
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 800;
   letter-spacing: 0.01em;
   color: var(--text);
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.title-accent {
-  width: 4px;
-  height: 18px;
-  border-radius: 2px;
-  background: linear-gradient(180deg, var(--amber-bright), var(--amber));
-  display: inline-block;
+.title-desktop {
+  display: none;
+}
+
+.count-pill {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--amber-bright);
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  padding: 1px 7px;
+  border-radius: 999px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.hdr-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   flex-shrink: 0;
 }
 
-.live-stats {
-  font-size: 13px;
-  color: var(--text-sub);
-  display: flex;
+.filter-btn {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 4px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--card);
+  color: var(--text-sub);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
 }
 
-.live-stats strong {
+.filter-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.filter-btn.has-filter {
+  border-color: var(--amber-border);
+  background: var(--amber-soft);
   color: var(--amber-bright);
+}
+
+.filter-badge {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--amber);
+  color: #0c0c0e;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.filter-badge.visible {
+  display: inline-flex;
+}
+
+/* Segmented View Toggle */
+.view-toggle {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 2px;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  gap: 2px;
+}
+
+.view-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-sub);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.view-btn.active {
+  background: var(--amber);
+  color: #0c0c0e;
   font-weight: 700;
 }
 
-.updated-pill {
-  font-size: 11px;
-  color: var(--text-muted);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 1px 7px;
-  border-radius: 999px;
+/* Row 2: Full-Width Search Bar (42px, 16px font to prevent iOS zoom) */
+.hdr-row2 {
+  width: 100%;
 }
 
-.controls-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex: 1 1 360px;
-  justify-content: flex-end;
-}
-
-/* Search Input */
 .search-box {
   position: relative;
-  flex: 1 1 280px;
-  max-width: 460px;
+  width: 100%;
 }
 
 .search-icon {
@@ -154,401 +249,285 @@ body {
   left: 12px;
   top: 50%;
   transform: translateY(-50%);
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   color: var(--text-muted);
   pointer-events: none;
 }
 
 .search-input {
   width: 100%;
-  height: 38px;
-  padding: 0 36px 0 36px;
+  height: 42px;
+  padding: 0 38px 0 36px;
   background: var(--card);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
+  border-radius: 10px;
   color: var(--text);
   font-family: inherit;
-  font-size: 14px;
+  font-size: 16px;
+  line-height: 1.25;
   outline: none;
+  -webkit-appearance: none;
+  appearance: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-input::-webkit-search-decoration,
+.search-input::-webkit-search-cancel-button,
+.search-input::-webkit-search-results-button,
+.search-input::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  display: none;
 }
 
 .search-input::placeholder {
   color: var(--text-muted);
+  font-size: 14px;
 }
 
 .search-input:focus {
   border-color: var(--amber);
-  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.18);
 }
 
 .search-clear {
   position: absolute;
-  right: 8px;
+  right: 5px;
   top: 50%;
   transform: translateY(-50%);
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
   border: none;
   background: transparent;
   color: var(--text-muted);
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
   display: none;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1;
-}
-
-.search-clear:hover {
-  background: var(--surface);
-  color: var(--text);
 }
 
 .search-clear.visible {
   display: inline-flex;
 }
 
-/* View Toggle */
-.view-toggle {
-  display: inline-flex;
-  background: var(--card);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  padding: 3px;
-  gap: 2px;
-  flex-shrink: 0;
+.search-clear:active,
+.search-clear:hover {
+  background: var(--surface);
+  color: var(--text);
 }
 
-.view-btn {
-  display: inline-flex;
+/* Row 3: Single-Line Horizontally Scrollable Quick-Filter Strip */
+.quick-strip {
+  display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   height: 30px;
-  padding: 0 11px;
-  border: none;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--text-sub);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  white-space: nowrap;
 }
 
-.view-btn svg {
-  width: 14px;
-  height: 14px;
+.quick-strip::-webkit-scrollbar {
+  display: none;
 }
 
-.view-btn:hover {
-  color: var(--text);
-}
-
-.view-btn.active {
-  background: var(--amber);
-  color: #0c0c0e;
-}
-
-/* Primary Filter Tabs Row */
-.filter-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.primary-tabs {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.tab-btn {
-  height: 32px;
-  padding: 0 13px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--card);
-  color: var(--text-sub);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
+.q-chip {
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  transition: all 0.15s ease;
-}
-
-.tab-btn:hover {
-  border-color: var(--border-strong);
-  color: var(--text);
-}
-
-.tab-btn.active {
-  background: var(--amber-soft);
-  border-color: var(--amber-border);
-  color: var(--amber-bright);
-}
-
-.tab-count {
-  font-size: 11px;
-  font-weight: 600;
-  opacity: 0.78;
-}
-
-/* Tier Sub-strip (shown when 按梯队 or 广东核心 is active) */
-.tier-subbar {
-  display: none;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.tier-subbar.visible {
-  display: flex;
-}
-
-.tier-pill {
+  justify-content: center;
   height: 28px;
   padding: 0 11px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--bg-elev);
   color: var(--text-sub);
-  font-family: inherit;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.tier-pill:hover {
-  border-color: var(--border-strong);
-  color: var(--text);
-}
-
-.tier-pill.active {
-  background: var(--amber);
-  border-color: var(--amber);
-  color: #0c0c0e;
-}
-
-/* Result Summary Pill */
-.filter-status {
-  font-size: 12px;
-  color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-left: auto;
-}
-
-.filter-status strong {
-  color: var(--text);
-}
-
-.reset-btn {
-  display: none;
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--amber-bright);
-  border-radius: 6px;
-  padding: 2px 8px;
-  font-size: 12px;
-  font-family: inherit;
-  cursor: pointer;
-}
-
-.reset-btn.visible {
-  display: inline-block;
-}
-
-.reset-btn:hover {
-  border-color: var(--amber);
-}
-
-/* Province / Region Chip Strip */
-.region-strip {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  overflow-x: auto;
-  padding-bottom: 2px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border-strong) transparent;
-}
-
-.region-strip::-webkit-scrollbar {
-  height: 4px;
-}
-
-.region-strip::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
-  border-radius: 4px;
-}
-
-.region-chip {
-  flex: 0 0 auto;
-  height: 27px;
-  padding: 0 10px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--bg-elev);
-  color: var(--text-sub);
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  transition: all 0.12s ease;
   white-space: nowrap;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
 }
 
-.region-chip:hover {
-  border-color: var(--border-strong);
-  color: var(--text);
-  background: var(--card);
-}
-
-.region-chip.active {
+.q-chip.active {
   background: var(--amber);
   border-color: var(--amber);
   color: #0c0c0e;
   font-weight: 700;
 }
 
-.region-chip .rc-num {
-  font-size: 11px;
-  opacity: 0.72;
+.q-chip.q-more {
+  border-color: var(--border-strong);
+  color: var(--text);
 }
 
-/* Main Container */
+.q-chip.q-more.active {
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
+  color: var(--amber-bright);
+}
+
+/* =========================================================
+   Main Content & Inline Filter Summary
+   ========================================================= */
 .main-wrap {
-  max-width: 1480px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 18px 20px 64px;
+  padding: 10px 12px calc(72px + env(safe-area-inset-bottom));
+}
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 2px 2px;
+  font-size: 12px;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+
+.status-text strong {
+  color: var(--text-sub);
+  font-weight: 700;
+}
+
+.active-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.active-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  color: var(--amber-bright);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reset-link {
+  border: none;
+  background: transparent;
+  color: var(--amber-bright);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 4px;
+  cursor: pointer;
 }
 
 /* Section Divider */
 .dir-section {
-  margin-bottom: 28px;
+  margin-bottom: 18px;
 }
 
 .section-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 14px;
-  margin-bottom: 12px;
-  background: linear-gradient(90deg, rgba(245, 158, 11, 0.10) 0%, rgba(22, 22, 25, 0.92) 48%, rgba(22, 22, 25, 0.7) 100%);
+  gap: 8px;
+  padding: 7px 11px;
+  margin-bottom: 9px;
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.10) 0%, rgba(22, 22, 25, 0.92) 55%, rgba(22, 22, 25, 0.65) 100%);
   border: 1px solid var(--border);
   border-left: 3px solid var(--amber);
   border-radius: var(--radius-sm);
 }
 
 .section-header.prov-header {
-  background: linear-gradient(90deg, rgba(251, 191, 36, 0.06) 0%, rgba(22, 22, 25, 0.92) 48%, rgba(22, 22, 25, 0.7) 100%);
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.06) 0%, rgba(22, 22, 25, 0.92) 55%, rgba(22, 22, 25, 0.65) 100%);
   border-left-color: #d97706;
-}
-
-.section-title-group {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
 }
 
 .section-title {
   margin: 0;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
   color: var(--text);
-  letter-spacing: 0.02em;
-}
-
-.section-sub {
-  font-size: 12px;
-  color: var(--text-muted);
+  letter-spacing: 0.01em;
 }
 
 .section-count {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--amber-bright);
-  background: var(--amber-soft);
-  border: 1px solid var(--amber-border);
-  padding: 2px 9px;
-  border-radius: 999px;
   white-space: nowrap;
 }
 
-/* Card Grid View */
+/* =========================================================
+   Card View (Mobile Default: 1 Column)
+   ========================================================= */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 12px;
+  grid-template-columns: 1fr;
+  gap: 10px;
 }
 
 .card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 14px 16px;
+  border-radius: 14px;
+  padding: 12px 14px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
   transition: border-color 0.15s ease, background 0.15s ease;
   content-visibility: auto;
-  contain-intrinsic-size: 158px;
-}
-
-.card:hover {
-  background: var(--card-hover);
-  border-color: var(--amber-border);
+  contain-intrinsic-size: 148px;
 }
 
 .card-top {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
+}
+
+.card-title-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
 }
 
 .group-name {
-  font-size: 15.5px;
+  margin: 0;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   line-height: 1.35;
   word-break: break-word;
 }
 
-.card-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
 /* Tier Badges */
 .tier-badge {
   display: inline-flex;
   align-items: center;
-  height: 22px;
-  padding: 0 8px;
-  border-radius: 6px;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 20px;
+  padding: 0 6px;
+  margin-top: 1px;
+  border-radius: 5px;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  line-height: 1;
   white-space: nowrap;
   border: 1px solid transparent;
 }
@@ -577,36 +556,37 @@ body {
   border-color: var(--t4-bd);
 }
 
-/* Copy Button */
+/* Copy Button (Easy thumb tap >= 28px) */
 .copy-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  height: 22px;
-  padding: 0 8px;
-  border-radius: 6px;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 7px;
   border: 1px solid var(--border-strong);
   background: var(--bg-elev);
-  color: var(--text-muted);
-  font-family: inherit;
-  font-size: 11px;
+  color: var(--text-sub);
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.12s ease;
   white-space: nowrap;
+  transition: border-color 0.12s ease, color 0.12s ease, background 0.12s ease;
 }
 
+.copy-btn:active,
 .copy-btn:hover {
   border-color: var(--amber);
   color: var(--amber-bright);
   background: var(--amber-soft);
 }
 
-/* Brand Pills */
+/* Sub-Brands Pills */
 .brands-wrap {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px 6px;
 }
 
 .brand-pill {
@@ -615,17 +595,32 @@ body {
   padding: 2px 8px;
   border-radius: 6px;
   background: var(--surface);
-  border: 1px solid #2b2b34;
+  border: 1px solid #2b2b35;
   color: #e4e4ec;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.brand-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--amber-border);
+  background: var(--amber-soft);
+  color: var(--amber-bright);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.3;
 }
 
 /* Origin Block */
 .origin-box {
-  margin-top: auto;
-  padding-top: 9px;
+  padding-top: 8px;
   border-top: 1px solid var(--border);
   display: flex;
   flex-direction: column;
@@ -635,128 +630,173 @@ body {
 .origin-line {
   display: flex;
   align-items: flex-start;
-  gap: 7px;
-  font-size: 12.5px;
+  gap: 5px;
+  font-size: 13px;
   color: var(--text-sub);
   line-height: 1.45;
 }
 
-.region-tag {
+.origin-pin {
   flex-shrink: 0;
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: rgba(245, 158, 11, 0.10);
-  border: 1px solid rgba(245, 158, 11, 0.24);
-  color: var(--amber-bright);
-  font-size: 11px;
-  font-weight: 700;
-  margin-top: 1px;
+  font-size: 12.5px;
+  line-height: 1.45;
 }
 
 .origin-text {
-  color: var(--text-sub);
   word-break: break-word;
 }
 
 .code-line {
   display: flex;
   align-items: flex-start;
-  gap: 6px;
-  font-size: 11.5px;
-  color: #e5c384;
-  background: rgba(245, 158, 11, 0.06);
-  border: 1px dashed rgba(245, 158, 11, 0.25);
-  border-radius: 6px;
-  padding: 4px 8px;
-  font-family: var(--font-mono);
-  line-height: 1.4;
+  gap: 5px;
+  font-size: 12px;
+  color: #f3d28e;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  border-radius: 8px;
+  padding: 5px 8px;
+  line-height: 1.42;
+  word-break: break-word;
 }
 
-.code-label {
+.code-icon {
   flex-shrink: 0;
-  color: var(--amber);
-  font-family: var(--font-sans);
-  font-weight: 700;
 }
 
-/* Compact List View */
+.code-val {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+/* =========================================================
+   Compact List View (Mobile: Ultra-Dense 2-Line Rows, NO Table)
+   ========================================================= */
 .compact-list {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
   background: var(--card);
-}
-
-.list-head,
-.list-row {
-  display: grid;
-  grid-template-columns: 76px minmax(180px, 1.1fr) minmax(220px, 1.5fr) minmax(240px, 1.7fr) 62px;
-  align-items: center;
-  gap: 12px;
-  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
 }
 
 .list-head {
-  background: #121216;
-  border-bottom: 1px solid var(--border-strong);
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--text-muted);
-  letter-spacing: 0.03em;
+  display: none;
 }
 
 .list-row {
+  padding: 9px 12px;
   border-bottom: 1px solid var(--border);
-  font-size: 13px;
+  cursor: pointer;
   transition: background 0.12s ease;
   content-visibility: auto;
-  contain-intrinsic-size: 46px;
+  contain-intrinsic-size: 64px;
 }
 
 .list-row:last-child {
   border-bottom: none;
 }
 
-.list-row:hover {
+.list-row:active {
   background: var(--card-hover);
 }
 
-.lr-group {
+.lr-mobile-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 26px;
+}
+
+.lr-mobile-top .tier-badge {
+  margin-top: 0;
+  height: 19px;
+  padding: 0 5px;
+  font-size: 10.5px;
+}
+
+.lr-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
   font-weight: 700;
   color: var(--text);
-  word-break: break-word;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.lr-brands {
-  color: #dedee8;
-  font-size: 12.5px;
-  line-height: 1.45;
-  word-break: break-word;
+.list-row.expanded .lr-title {
+  white-space: normal;
 }
 
-.lr-origin {
+.copy-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elev);
   color: var(--text-sub);
-  font-size: 12.5px;
-  line-height: 1.45;
+  cursor: pointer;
+}
+
+.copy-icon-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.copy-icon-btn:active,
+.copy-icon-btn:hover {
+  border-color: var(--amber);
+  color: var(--amber-bright);
+  background: var(--amber-soft);
+}
+
+.lr-mobile-sub {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.42;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
   word-break: break-word;
 }
 
-.lr-code {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 0 5px;
-  border-radius: 4px;
-  background: rgba(245, 158, 11, 0.10);
-  color: var(--amber-bright);
-  font-family: var(--font-mono);
-  font-size: 11px;
+.lr-sub-brands {
+  color: #c8c8d4;
 }
 
-.lr-action {
+.lr-sub-sep {
+  color: #525260;
+  margin: 0 4px;
+}
+
+.lr-expand-detail {
+  display: none;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-strong);
+  flex-direction: column;
+  gap: 7px;
+}
+
+.list-row.expanded .lr-mobile-sub {
+  display: none;
+}
+
+.list-row.expanded .lr-expand-detail {
   display: flex;
-  justify-content: flex-end;
+}
+
+.lr-desktop-cols {
+  display: none;
 }
 
 /* Search Highlight */
@@ -768,19 +808,56 @@ mark.hl {
   font-weight: 700;
 }
 
+/* Progressive Load More */
+.load-more-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0 8px;
+}
+
+.load-more-btn {
+  height: 40px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid var(--amber-border);
+  background: var(--amber-soft);
+  color: var(--amber-bright);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.load-more-btn:active,
+.load-more-btn:hover {
+  background: var(--amber);
+  color: #0c0c0e;
+}
+
+.load-done-text {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.load-sentinel {
+  width: 100%;
+  height: 1px;
+}
+
 /* Empty State */
 .empty-state {
   text-align: center;
-  padding: 64px 20px;
+  padding: 48px 18px;
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: 14px;
   color: var(--text-sub);
 }
 
 .empty-state h3 {
   margin: 0 0 8px;
-  font-size: 16px;
+  font-size: 15px;
   color: var(--text);
 }
 
@@ -791,30 +868,226 @@ mark.hl {
 }
 
 .empty-action {
-  height: 34px;
-  padding: 0 16px;
-  border-radius: 8px;
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 9px;
   border: 1px solid var(--amber-border);
   background: var(--amber-soft);
   color: var(--amber-bright);
-  font-family: inherit;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
 }
 
-.empty-action:hover {
-  background: var(--amber);
-  color: #0c0c0e;
+/* =========================================================
+   Bottom Sheet / Filter Drawer
+   ========================================================= */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
-/* Toast Notification */
+.sheet-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.filter-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 310;
+  max-width: 640px;
+  margin: 0 auto;
+  background: #141418;
+  border-top: 1px solid var(--border-strong);
+  border-radius: 18px 18px 0 0;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(105%);
+  visibility: hidden;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s ease;
+  box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.65);
+}
+
+.filter-sheet.open {
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.sheet-handle {
+  width: 36px;
+  height: 4px;
+  border-radius: 999px;
+  background: #3a3a46;
+  margin: 8px auto 2px;
+  flex-shrink: 0;
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px 10px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.sheet-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.sheet-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sheet-reset-btn {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--amber-border);
+  background: var(--amber-soft);
+  color: var(--amber-bright);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sheet-close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-sub);
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.sheet-body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 16px calc(22px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sheet-sec-title {
+  margin: 0 0 9px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-sub);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sheet-sec-hint {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.sheet-opt {
+  min-height: 40px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text-sub);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  transition: all 0.12s ease;
+}
+
+.sheet-opt .opt-cnt {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.sheet-opt.active {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #0c0c0e;
+  font-weight: 800;
+}
+
+.sheet-opt.active .opt-cnt {
+  color: rgba(12, 12, 14, 0.75);
+  font-weight: 700;
+}
+
+/* =========================================================
+   Floating Back-to-Top & Toast
+   ========================================================= */
+.back-top {
+  position: fixed;
+  right: 16px;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--amber-border);
+  background: rgba(22, 22, 27, 0.94);
+  color: var(--amber-bright);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 95;
+}
+
+.back-top.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
 .toast {
   position: fixed;
   left: 50%;
-  bottom: 28px;
-  transform: translateX(-50%) translateY(16px);
-  background: #1b1b21;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(14px);
+  background: #1c1c23;
   color: var(--amber-bright);
   border: 1px solid var(--amber-border);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
@@ -825,7 +1098,8 @@ mark.hl {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.18s ease, transform 0.18s ease;
-  z-index: 999;
+  z-index: 400;
+  white-space: nowrap;
 }
 
 .toast.show {
@@ -833,169 +1107,268 @@ mark.hl {
   transform: translateX(-50%) translateY(0);
 }
 
-/* Back to Top */
-.back-top {
-  position: fixed;
-  right: 22px;
-  bottom: 24px;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid var(--border-strong);
-  background: rgba(22, 22, 25, 0.92);
-  color: var(--amber-bright);
-  font-size: 16px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.18s ease, border-color 0.15s ease;
-  z-index: 90;
-}
-
-.back-top.show {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.back-top:hover {
-  border-color: var(--amber);
-  background: var(--surface);
-}
-
-/* Footer */
 .site-footer {
-  max-width: 1480px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 0 20px 36px;
+  padding: 16px 12px calc(28px + env(safe-area-inset-bottom));
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 11.5px;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   border-top: 1px solid var(--border);
-  padding-top: 18px;
 }
 
-/* Responsive */
-@media (max-width: 960px) {
-  .list-head {
+/* =========================================================
+   Responsive Desktop Enhancements (>= 768px)
+   ========================================================= */
+@media (min-width: 768px) {
+  .topbar-inner {
+    padding: 12px 24px 10px;
+    gap: 10px;
+  }
+
+  .hdr-row1 {
+    height: auto;
+  }
+
+  .title-mobile {
     display: none;
   }
-  .list-row {
-    grid-template-columns: 1fr auto;
-    gap: 6px 10px;
-    padding: 11px 14px;
-  }
-  .lr-tier {
-    grid-column: 1 / 2;
-  }
-  .lr-action {
-    grid-column: 2 / 3;
-    grid-row: 1 / 2;
-  }
-  .lr-group,
-  .lr-brands,
-  .lr-origin {
-    grid-column: 1 / -1;
-  }
-}
 
-@media (max-width: 640px) {
-  .topbar-inner {
-    padding: 10px 12px;
+  .title-desktop {
+    display: inline;
+  }
+
+  .site-title {
+    font-size: 19px;
+  }
+
+  .search-input {
+    height: 40px;
+    font-size: 14.5px;
+  }
+
+  .quick-strip {
+    height: 32px;
     gap: 8px;
   }
-  .site-title {
-    font-size: 17px;
+
+  .q-chip {
+    height: 30px;
+    padding: 0 13px;
+    font-size: 13px;
   }
-  .controls-right {
-    width: 100%;
-    flex: 1 1 100%;
-  }
-  .search-box {
-    max-width: none;
-  }
-  .view-btn span {
-    display: none;
-  }
+
   .main-wrap {
-    padding: 12px 12px 56px;
+    padding: 16px 24px 64px;
   }
+
   .card-grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .card {
+    padding: 14px 16px;
+  }
+
+  .card:hover {
+    background: var(--card-hover);
+    border-color: var(--amber-border);
+  }
+
+  /* Desktop Compact List: Multi-column grid without horizontal scroll */
+  .list-head {
+    display: grid;
+    grid-template-columns: 64px minmax(150px, 1.05fr) minmax(200px, 1.4fr) minmax(220px, 1.6fr) 64px;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 14px;
+    background: #121216;
+    border-bottom: 1px solid var(--border-strong);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .list-row {
+    padding: 10px 14px;
+    cursor: default;
+  }
+
+  .list-row:hover {
+    background: var(--card-hover);
+  }
+
+  .lr-mobile-top,
+  .lr-mobile-sub,
+  .lr-expand-detail {
+    display: none !important;
+  }
+
+  .lr-desktop-cols {
+    display: grid;
+    grid-template-columns: 64px minmax(150px, 1.05fr) minmax(200px, 1.4fr) minmax(220px, 1.6fr) 64px;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  .lrd-group {
+    font-weight: 700;
+    color: var(--text);
+    word-break: break-word;
+  }
+
+  .lrd-brands {
+    color: #dedee8;
+    font-size: 12.5px;
+    line-height: 1.45;
+    word-break: break-word;
+  }
+
+  .lrd-origin {
+    color: var(--text-sub);
+    font-size: 12.5px;
+    line-height: 1.45;
+    word-break: break-word;
+  }
+
+  .lrd-code {
+    display: inline-block;
+    margin-top: 3px;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: rgba(245, 158, 11, 0.10);
+    color: var(--amber-bright);
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+
+  .lrd-action {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .sheet-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .filter-sheet {
+    border-left: 1px solid var(--border-strong);
+    border-right: 1px solid var(--border-strong);
+  }
+
+  .site-footer {
+    padding: 18px 24px 36px;
+  }
+}
+
+@media (min-width: 1120px) {
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 </style>
 </head>
 <body>
 
-<header class="topbar">
+<header class="topbar" id="topbar">
   <div class="topbar-inner">
-    <div class="header-row">
-      <div class="brand-title-wrap">
+    <div class="hdr-row1">
+      <div class="hdr-left">
+        <span class="title-accent" aria-hidden="true"></span>
         <h1 class="site-title">
-          <span class="title-accent" aria-hidden="true"></span>
-          <span>佛山瓷砖资料大全 · 品牌与产地速查</span>
+          <span class="title-mobile">沃捷资料大全</span>
+          <span class="title-desktop">沃捷资料大全 · 品牌与产地速查</span>
         </h1>
-        <div class="live-stats" id="live-stats"></div>
+        <span class="count-pill" id="count-pill"></span>
       </div>
-
-      <div class="controls-right">
-        <div class="search-box">
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      <div class="hdr-right">
+        <button type="button" class="filter-btn" id="open-filter-btn" aria-haspopup="dialog" aria-controls="filter-sheet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
           </svg>
-          <input id="search-input" class="search-input" type="text" placeholder="搜索集团、品牌、产区、基地或识别码（支持空格多词）..." autocomplete="off" spellcheck="false">
-          <button id="search-clear" class="search-clear" type="button" aria-label="清空搜索" title="清空搜索">×</button>
-        </div>
-
-        <div class="view-toggle" role="group" aria-label="视图切换">
-          <button type="button" class="view-btn active" data-view="card" title="卡片视图">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
-            <span>卡片视图</span>
-          </button>
-          <button type="button" class="view-btn" data-view="list" title="紧凑列表">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
-            <span>紧凑列表</span>
-          </button>
+          <span>筛选</span>
+          <span class="filter-badge" id="filter-badge"></span>
+        </button>
+        <div class="view-toggle" id="view-toggle" role="group" aria-label="视图切换">
+          <button type="button" class="view-btn active" data-view="card">卡片</button>
+          <button type="button" class="view-btn" data-view="list">列表</button>
         </div>
       </div>
     </div>
 
-    <div class="filter-row">
-      <div class="primary-tabs" id="primary-tabs" role="tablist">
-        <button type="button" class="tab-btn active" data-tab="all" role="tab">全部 <span class="tab-count" id="cnt-all"></span></button>
-        <button type="button" class="tab-btn" data-tab="guangdong" role="tab">广东核心 <span class="tab-count" id="cnt-gd"></span></button>
-        <button type="button" class="tab-btn" data-tab="tier" role="tab">按梯队</button>
-        <button type="button" class="tab-btn" data-tab="other" role="tab">外省产区 <span class="tab-count" id="cnt-other"></span></button>
-      </div>
-
-      <div class="tier-subbar" id="tier-subbar"></div>
-
-      <div class="filter-status" id="filter-status">
-        <span id="status-text"></span>
-        <button type="button" class="reset-btn" id="reset-btn">重置筛选</button>
+    <div class="hdr-row2">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="search-input" class="search-input" type="search" inputmode="search" placeholder="搜集团、品牌、产区、基地或产地码..." autocomplete="off" spellcheck="false">
+        <button id="search-clear" class="search-clear" type="button" aria-label="清空搜索">×</button>
       </div>
     </div>
 
-    <div class="region-strip" id="region-strip" aria-label="产区快捷筛选"></div>
+    <nav class="quick-strip" id="quick-strip" aria-label="快捷筛选">
+      <button type="button" class="q-chip active" data-quick="all">全部</button>
+      <button type="button" class="q-chip" data-quick="region:广东">广东</button>
+      <button type="button" class="q-chip" data-quick="tier:一线">一线</button>
+      <button type="button" class="q-chip" data-quick="tier:二线">二线</button>
+      <button type="button" class="q-chip" data-quick="region:江西">江西</button>
+      <button type="button" class="q-chip" data-quick="region:山东">山东</button>
+      <button type="button" class="q-chip" data-quick="region:福建">福建</button>
+      <button type="button" class="q-chip" data-quick="region:四川">四川</button>
+      <button type="button" class="q-chip" data-quick="region:海外">海外</button>
+      <button type="button" class="q-chip q-more" id="quick-more-btn" data-quick="more">更多筛选 ▾</button>
+    </nav>
   </div>
 </header>
 
 <main class="main-wrap">
+  <div class="status-bar" id="status-bar">
+    <span class="status-text" id="status-text"></span>
+    <div class="active-tags" id="active-tags"></div>
+  </div>
   <div id="directory"></div>
+  <div class="load-more-wrap" id="load-more-wrap"></div>
+  <div class="load-sentinel" id="load-sentinel" aria-hidden="true"></div>
 </main>
 
 <footer class="site-footer">
-  <span>佛山瓷砖资料大全 · 纯品牌与产地速查版（离线单文件）</span>
+  <span>沃捷资料大全 · 手机速查离线版</span>
   <span id="footer-meta"></span>
 </footer>
+
+<div class="sheet-backdrop" id="sheet-backdrop"></div>
+<div class="filter-sheet" id="filter-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <div class="sheet-header">
+    <h2 class="sheet-title" id="sheet-title">筛选条件</h2>
+    <div class="sheet-head-actions">
+      <button type="button" class="sheet-reset-btn" id="sheet-reset-btn">重置</button>
+      <button type="button" class="sheet-close-btn" id="sheet-close-btn" aria-label="关闭">×</button>
+    </div>
+  </div>
+  <div class="sheet-body">
+    <div>
+      <div class="sheet-sec-title">
+        <span>按梯队</span>
+        <span class="sheet-sec-hint">点击即生效</span>
+      </div>
+      <div class="sheet-grid" id="sheet-tier-grid"></div>
+    </div>
+    <div>
+      <div class="sheet-sec-title">
+        <span>按全国产区</span>
+        <span class="sheet-sec-hint" id="sheet-region-count"></span>
+      </div>
+      <div class="sheet-grid" id="sheet-region-grid"></div>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite">已复制</div>
 <button type="button" class="back-top" id="back-top" aria-label="返回顶部" title="返回顶部">↑</button>
@@ -1010,45 +1383,36 @@ mark.hl {
   var ITEMS = Array.isArray(DATA.items) ? DATA.items : [];
   var META = DATA.meta || {};
 
+  var BATCH_SIZE = 60;
+  var BRAND_COLLAPSE_LIMIT = 6;
   var TIER_ORDER = ["一线", "二线", "三线", "独立贴牌"];
   var TIER_META = {
-    "一线": { title: "一线品牌", cls: "tier-1", desc: "行业头部集团与核心大厂" },
-    "二线": { title: "二线品牌", cls: "tier-2", desc: "规模化实力陶企与区域强企" },
-    "三线": { title: "三线品牌", cls: "tier-3", desc: "区域特色工厂与常规品牌" },
-    "独立贴牌": { title: "独立贴牌", cls: "tier-4", desc: "独立运营与专业贴牌品牌" }
+    "一线": { title: "一线品牌", short: "一线", cls: "tier-1" },
+    "二线": { title: "二线品牌", short: "二线", cls: "tier-2" },
+    "三线": { title: "三线品牌", short: "三线", cls: "tier-3" },
+    "独立贴牌": { title: "独立贴牌", short: "贴牌", cls: "tier-4" }
   };
 
-  var REGION_ORDER = [
-    "广东", "江西", "山东", "福建", "湖北", "广西", "四川", "湖南",
-    "河北", "河南", "辽宁", "山西", "陕西", "云南", "安徽", "贵州",
-    "新疆", "甘肃", "重庆", "上海", "浙江", "江苏", "内蒙古", "宁夏",
-    "青海", "吉林", "黑龙江", "海南", "北京", "天津", "海外", "其他"
-  ];
+  var QUICK_REGIONS = { "广东": true, "江西": true, "山东": true, "福建": true, "四川": true, "海外": true };
+  var QUICK_TIERS = { "一线": true, "二线": true };
 
-  // Build fast lookup map & pre-indexed search text
+  // Pre-index items
   var ITEM_BY_ID = Object.create(null);
-  var PRIMARY_REGION_COUNTS = Object.create(null);
+  var REGION_COUNTS = Object.create(null);
   var TIER_COUNTS = Object.create(null);
-  var GD_COUNT = 0;
-  var OTHER_COUNT = 0;
-  var TOTAL_BRANDS_CALC = 0;
+  var TOTAL_BRANDS = 0;
 
   for (var i = 0; i < ITEMS.length; i++) {
     var it = ITEMS[i];
     ITEM_BY_ID[it.id] = it;
     var brands = Array.isArray(it.brands) ? it.brands : [];
-    TOTAL_BRANDS_CALC += brands.length;
+    TOTAL_BRANDS += brands.length;
 
     var pr = it.primaryRegion || "其他";
-    PRIMARY_REGION_COUNTS[pr] = (PRIMARY_REGION_COUNTS[pr] || 0) + 1;
-    if (pr === "广东") {
-      GD_COUNT++;
-    } else {
-      OTHER_COUNT++;
-    }
+    REGION_COUNTS[pr] = (REGION_COUNTS[pr] || 0) + 1;
 
-    var t = it.tier || "三线";
-    TIER_COUNTS[t] = (TIER_COUNTS[t] || 0) + 1;
+    var tr = it.tier || "三线";
+    TIER_COUNTS[tr] = (TIER_COUNTS[tr] || 0) + 1;
 
     it._search = (
       (it.group || "") + " " +
@@ -1056,33 +1420,31 @@ mark.hl {
       pr + " " +
       (Array.isArray(it.regions) ? it.regions.join(" ") : "") + " " +
       (it.originText || "") + " " +
-      (it.originCode || "")
+      (it.originCode || "") + " " +
+      tr
     ).toLowerCase();
   }
 
-  var REGION_LIST = [];
-  var seenRegion = Object.create(null);
-  for (var rIdx = 0; rIdx < REGION_ORDER.length; rIdx++) {
-    var rn = REGION_ORDER[rIdx];
-    if (PRIMARY_REGION_COUNTS[rn]) {
-      REGION_LIST.push(rn);
-      seenRegion[rn] = true;
-    }
-  }
-  Object.keys(PRIMARY_REGION_COUNTS).forEach(function (rk) {
-    if (!seenRegion[rk]) {
-      REGION_LIST.push(rk);
-    }
+  // Build ordered region list (广东 first, then by count desc, 其他 last)
+  var REGION_LIST = Object.keys(REGION_COUNTS).sort(function (a, b) {
+    if (a === "广东") return -1;
+    if (b === "广东") return 1;
+    if (a === "其他") return 1;
+    if (b === "其他") return -1;
+    var diff = (REGION_COUNTS[b] || 0) - (REGION_COUNTS[a] || 0);
+    if (diff !== 0) return diff;
+    return a.localeCompare(b, "zh-CN");
   });
 
-  // State
+  // App state
   var state = {
-    tab: "all",       // all | guangdong | tier | other
-    tier: "all",      // all | 一线 | 二线 | 三线 | 独立贴牌
-    region: "all",    // all | 广东 | 江西 | ...
+    tier: "all",
+    region: "all",
     query: "",
-    view: "card"      // card | list
+    view: "card"
   };
+
+  var expandedBrandCards = Object.create(null);
 
   try {
     var savedView = localStorage.getItem("tile_dir_view");
@@ -1091,39 +1453,48 @@ mark.hl {
     }
   } catch (e) {}
 
+  // Progressive render cursor
+  var renderState = {
+    sections: [],
+    secIdx: 0,
+    itemIdx: 0,
+    totalItems: 0,
+    renderedCount: 0,
+    regex: null,
+    tokens: [],
+    activeContainer: null
+  };
+
   // DOM refs
-  var liveStatsEl = document.getElementById("live-stats");
+  var countPillEl = document.getElementById("count-pill");
+  var openFilterBtn = document.getElementById("open-filter-btn");
+  var filterBadgeEl = document.getElementById("filter-badge");
+  var viewToggleEl = document.getElementById("view-toggle");
   var searchInput = document.getElementById("search-input");
   var searchClear = document.getElementById("search-clear");
-  var primaryTabsEl = document.getElementById("primary-tabs");
-  var tierSubbarEl = document.getElementById("tier-subbar");
-  var regionStripEl = document.getElementById("region-strip");
+  var quickStripEl = document.getElementById("quick-strip");
+  var quickMoreBtn = document.getElementById("quick-more-btn");
   var statusTextEl = document.getElementById("status-text");
-  var resetBtn = document.getElementById("reset-btn");
+  var activeTagsEl = document.getElementById("active-tags");
   var directoryEl = document.getElementById("directory");
+  var loadMoreWrap = document.getElementById("load-more-wrap");
+  var loadSentinel = document.getElementById("load-sentinel");
+  var footerMetaEl = document.getElementById("footer-meta");
+  var sheetBackdrop = document.getElementById("sheet-backdrop");
+  var filterSheet = document.getElementById("filter-sheet");
+  var sheetResetBtn = document.getElementById("sheet-reset-btn");
+  var sheetCloseBtn = document.getElementById("sheet-close-btn");
+  var sheetTierGrid = document.getElementById("sheet-tier-grid");
+  var sheetRegionGrid = document.getElementById("sheet-region-grid");
+  var sheetRegionCount = document.getElementById("sheet-region-count");
   var toastEl = document.getElementById("toast");
   var backTopBtn = document.getElementById("back-top");
-  var footerMetaEl = document.getElementById("footer-meta");
 
-  // Populate static header stats
   var totalGroups = META.totalGroups || ITEMS.length;
-  var totalBrands = META.totalBrands || TOTAL_BRANDS_CALC;
-  var totalRegions = REGION_LIST.length;
+  var totalBrandsMeta = META.totalBrands || TOTAL_BRANDS;
   var updatedText = META.updated || "2026-12-29";
-
-  liveStatsEl.innerHTML =
-    "<span><strong>" + totalGroups + "</strong> 家企业</span>" +
-    "<span>·</span>" +
-    "<span><strong>" + totalBrands + "</strong> 个品牌</span>" +
-    "<span>·</span>" +
-    "<span><strong>" + totalRegions + "</strong> 个产区</span>" +
-    '<span class="updated-pill">' + escapeHtml(updatedText) + " 精校</span>";
-
-  footerMetaEl.textContent = "数据更新：" + updatedText + " · 共收录 " + totalGroups + " 家企业 / " + totalBrands + " 个品牌";
-
-  document.getElementById("cnt-all").textContent = String(ITEMS.length);
-  document.getElementById("cnt-gd").textContent = String(GD_COUNT);
-  document.getElementById("cnt-other").textContent = String(OTHER_COUNT);
+  footerMetaEl.textContent = updatedText + " · " + totalGroups + "家企业 / " + totalBrandsMeta + "品牌 / " + REGION_LIST.length + "产区";
+  sheetRegionCount.textContent = "共 " + REGION_LIST.length + " 个产区";
 
   function escapeHtml(str) {
     if (!str) return "";
@@ -1144,95 +1515,120 @@ mark.hl {
     return new RegExp("(" + parts.join("|") + ")", "gi");
   }
 
-  function highlightText(text, regex) {
+  function hl(text, regex) {
     if (!text) return "";
     if (!regex) return escapeHtml(text);
     return escapeHtml(text).replace(regex, '<mark class="hl">$1</mark>');
   }
 
-  function renderTierSubbar() {
-    var show = state.tab === "tier" || state.tab === "guangdong";
-    tierSubbarEl.classList.toggle("visible", show);
-    if (!show) return;
-
-    var counts = Object.create(null);
-    for (var i = 0; i < ITEMS.length; i++) {
-      var it = ITEMS[i];
-      if (state.tab === "guangdong" && it.primaryRegion !== "广东") continue;
-      counts[it.tier] = (counts[it.tier] || 0) + 1;
-    }
-
-    var html = '<button type="button" class="tier-pill' + (state.tier === "all" ? " active" : "") + '" data-tier="all">全部梯队</button>';
-    for (var j = 0; j < TIER_ORDER.length; j++) {
-      var tn = TIER_ORDER[j];
-      var c = counts[tn] || 0;
-      if (c === 0) continue;
-      html += '<button type="button" class="tier-pill' + (state.tier === tn ? " active" : "") + '" data-tier="' + escapeHtml(tn) + '">' + escapeHtml(tn) + " " + c + "</button>";
-    }
-    tierSubbarEl.innerHTML = html;
+  function getActiveFilterCount() {
+    var n = 0;
+    if (state.tier !== "all") n++;
+    if (state.region !== "all") n++;
+    return n;
   }
 
-  function renderRegionStrip() {
-    var html = '<button type="button" class="region-chip' + (state.region === "all" ? " active" : "") + '" data-region="all">全部产区 <span class="rc-num">' + ITEMS.length + "</span></button>";
-    for (var i = 0; i < REGION_LIST.length; i++) {
-      var r = REGION_LIST[i];
-      var cnt = PRIMARY_REGION_COUNTS[r] || 0;
-      html += '<button type="button" class="region-chip' + (state.region === r ? " active" : "") + '" data-region="' + escapeHtml(r) + '">' + escapeHtml(r) + ' <span class="rc-num">' + cnt + "</span></button>";
+  // Render Bottom Sheet Options
+  function renderSheetOptions() {
+    var tierHtml = '<button type="button" class="sheet-opt' + (state.tier === "all" ? " active" : "") + '" data-sheet-tier="all">全部 <span class="opt-cnt">' + ITEMS.length + "</span></button>";
+    for (var i = 0; i < TIER_ORDER.length; i++) {
+      var tn = TIER_ORDER[i];
+      var cnt = TIER_COUNTS[tn] || 0;
+      if (!cnt) continue;
+      tierHtml += '<button type="button" class="sheet-opt' + (state.tier === tn ? " active" : "") + '" data-sheet-tier="' + escapeHtml(tn) + '">' + escapeHtml(tn) + ' <span class="opt-cnt">' + cnt + "</span></button>";
     }
-    regionStripEl.innerHTML = html;
+    sheetTierGrid.innerHTML = tierHtml;
+
+    var regHtml = '<button type="button" class="sheet-opt' + (state.region === "all" ? " active" : "") + '" data-sheet-region="all">全部 <span class="opt-cnt">' + ITEMS.length + "</span></button>";
+    for (var j = 0; j < REGION_LIST.length; j++) {
+      var rn = REGION_LIST[j];
+      var rcnt = REGION_COUNTS[rn] || 0;
+      regHtml += '<button type="button" class="sheet-opt' + (state.region === rn ? " active" : "") + '" data-sheet-region="' + escapeHtml(rn) + '">' + escapeHtml(rn) + ' <span class="opt-cnt">' + rcnt + "</span></button>";
+    }
+    sheetRegionGrid.innerHTML = regHtml;
   }
 
-  function syncControlsUI() {
-    var tabBtns = primaryTabsEl.querySelectorAll(".tab-btn");
-    for (var i = 0; i < tabBtns.length; i++) {
-      tabBtns[i].classList.toggle("active", tabBtns[i].getAttribute("data-tab") === state.tab);
-    }
+  function openSheet() {
+    renderSheetOptions();
+    sheetBackdrop.classList.add("open");
+    filterSheet.classList.add("open");
+    document.body.classList.add("sheet-open");
+  }
 
-    var viewBtns = document.querySelectorAll(".view-btn");
-    for (var j = 0; j < viewBtns.length; j++) {
-      viewBtns[j].classList.toggle("active", viewBtns[j].getAttribute("data-view") === state.view);
+  function closeSheet() {
+    sheetBackdrop.classList.remove("open");
+    filterSheet.classList.remove("open");
+    document.body.classList.remove("sheet-open");
+  }
+
+  function syncHeaderUI(filteredCount) {
+    countPillEl.textContent = filteredCount + "家";
+
+    var activeCnt = getActiveFilterCount();
+    openFilterBtn.classList.toggle("has-filter", activeCnt > 0);
+    filterBadgeEl.classList.toggle("visible", activeCnt > 0);
+    filterBadgeEl.textContent = activeCnt > 0 ? String(activeCnt) : "";
+
+    var vBtns = viewToggleEl.querySelectorAll(".view-btn");
+    for (var i = 0; i < vBtns.length; i++) {
+      vBtns[i].classList.toggle("active", vBtns[i].getAttribute("data-view") === state.view);
     }
 
     searchClear.classList.toggle("visible", state.query.length > 0);
-    renderTierSubbar();
 
-    var chips = regionStripEl.querySelectorAll(".region-chip");
+    // Sync quick strip active state
+    var chips = quickStripEl.querySelectorAll(".q-chip");
+    var anyQuickMatched = false;
     for (var k = 0; k < chips.length; k++) {
-      chips[k].classList.toggle("active", chips[k].getAttribute("data-region") === state.region);
+      var qv = chips[k].getAttribute("data-quick");
+      var isAct = false;
+      if (qv === "all") {
+        isAct = state.tier === "all" && state.region === "all";
+      } else if (qv && qv.indexOf("region:") === 0) {
+        isAct = state.tier === "all" && state.region === qv.slice(7);
+      } else if (qv && qv.indexOf("tier:") === 0) {
+        isAct = state.region === "all" && state.tier === qv.slice(5);
+      }
+      if (qv !== "more") {
+        chips[k].classList.toggle("active", isAct);
+        if (isAct) anyQuickMatched = true;
+      }
     }
 
-    var isFiltered = state.tab !== "all" || state.tier !== "all" || state.region !== "all" || state.query.length > 0;
-    resetBtn.classList.toggle("visible", isFiltered);
+    var isCustomFilter = activeCnt > 0 && !anyQuickMatched;
+    quickMoreBtn.classList.toggle("active", isCustomFilter);
+
+    // Active filter tags in status bar
+    var tagsHtml = "";
+    if (state.tier !== "all") {
+      tagsHtml += '<button type="button" class="active-tag" data-clear="tier">' + escapeHtml(state.tier) + " ×</button>";
+    }
+    if (state.region !== "all") {
+      tagsHtml += '<button type="button" class="active-tag" data-clear="region">' + escapeHtml(state.region) + " ×</button>";
+    }
+    if (activeCnt > 0 || state.query.trim().length > 0) {
+      tagsHtml += '<button type="button" class="reset-link" data-clear="all">重置</button>';
+    }
+    activeTagsEl.innerHTML = tagsHtml;
   }
 
   function getFilteredItems(tokens) {
     var out = [];
     for (var i = 0; i < ITEMS.length; i++) {
       var it = ITEMS[i];
-
-      if (state.region !== "all") {
-        if (it.primaryRegion !== state.region) continue;
-      } else {
-        if (state.tab === "guangdong" && it.primaryRegion !== "广东") continue;
-        if (state.tab === "other" && it.primaryRegion === "广东") continue;
-      }
-
-      if ((state.tab === "tier" || state.tab === "guangdong") && state.tier !== "all") {
-        if (it.tier !== state.tier) continue;
-      }
-
+      if (state.region !== "all" && it.primaryRegion !== state.region) continue;
+      if (state.tier !== "all" && it.tier !== state.tier) continue;
       if (tokens.length > 0) {
         var hay = it._search;
-        var matched = true;
+        var ok = true;
         for (var t = 0; t < tokens.length; t++) {
           if (hay.indexOf(tokens[t]) === -1) {
-            matched = false;
+            ok = false;
             break;
           }
         }
-        if (!matched) continue;
+        if (!ok) continue;
       }
-
       out.push(it);
     }
     return out;
@@ -1241,50 +1637,32 @@ mark.hl {
   function groupItems(filtered) {
     var sections = [];
 
-    if (state.tab === "tier" && state.region === "all") {
-      // Group strictly by tier
-      for (var tIdx = 0; tIdx < TIER_ORDER.length; tIdx++) {
-        var tn = TIER_ORDER[tIdx];
-        var bucket = filtered.filter(function (x) { return x.tier === tn; });
-        if (bucket.length) {
-          sections.push({
-            title: TIER_META[tn].title,
-            sub: TIER_META[tn].desc,
-            isProv: false,
-            items: bucket
-          });
-        }
-      }
-      return sections;
-    }
-
-    if (state.region === "广东" || (state.tab === "guangdong" && state.region === "all")) {
-      for (var gIdx = 0; gIdx < TIER_ORDER.length; gIdx++) {
-        var gTier = TIER_ORDER[gIdx];
-        var gBucket = filtered.filter(function (x) { return x.tier === gTier; });
-        if (gBucket.length) {
-          sections.push({
-            title: "广东核心 · " + TIER_META[gTier].title,
-            sub: TIER_META[gTier].desc,
-            isProv: false,
-            items: gBucket
-          });
-        }
-      }
-      return sections;
-    }
-
     if (state.region !== "all") {
-      sections.push({
-        title: state.region === "海外" ? "海外进口" : (state.region + "产区"),
-        sub: state.region === "海外" ? "海外原产进口陶瓷与岩板品牌" : "按企业与品牌规整",
-        isProv: true,
-        items: filtered
-      });
+      if (state.region === "广东" && state.tier === "all") {
+        for (var g = 0; g < TIER_ORDER.length; g++) {
+          var gt = TIER_ORDER[g];
+          var gb = filtered.filter(function (x) { return x.tier === gt; });
+          if (gb.length) {
+            sections.push({ title: "广东 · " + TIER_META[gt].title, isProv: false, items: gb });
+          }
+        }
+      } else {
+        sections.push({
+          title: state.region === "海外" ? "海外进口" : (state.region + "产区"),
+          isProv: state.region !== "广东",
+          items: filtered
+        });
+      }
       return sections;
     }
 
-    // Default: "all" or "other"
+    if (state.tier !== "all") {
+      var tm = TIER_META[state.tier] || TIER_META["三线"];
+      sections.push({ title: tm.title, isProv: false, items: filtered });
+      return sections;
+    }
+
+    // Default "all": Guangdong by tier, then other provinces by count desc
     var gdItems = [];
     var provMap = Object.create(null);
     for (var i = 0; i < filtered.length; i++) {
@@ -1300,15 +1678,10 @@ mark.hl {
 
     if (gdItems.length) {
       for (var k = 0; k < TIER_ORDER.length; k++) {
-        var tierName = TIER_ORDER[k];
-        var tb = gdItems.filter(function (x) { return x.tier === tierName; });
+        var tn = TIER_ORDER[k];
+        var tb = gdItems.filter(function (x) { return x.tier === tn; });
         if (tb.length) {
-          sections.push({
-            title: "广东核心 · " + TIER_META[tierName].title,
-            sub: TIER_META[tierName].desc,
-            isProv: false,
-            items: tb
-          });
+          sections.push({ title: "广东核心 · " + TIER_META[tn].title, isProv: false, items: tb });
         }
       }
     }
@@ -1318,14 +1691,13 @@ mark.hl {
       if (b === "其他") return -1;
       var diff = provMap[b].length - provMap[a].length;
       if (diff !== 0) return diff;
-      return REGION_ORDER.indexOf(a) - REGION_ORDER.indexOf(b);
+      return a.localeCompare(b, "zh-CN");
     });
 
     for (var p = 0; p < provKeys.length; p++) {
       var pk = provKeys[p];
       sections.push({
         title: pk === "海外" ? "海外进口" : (pk + "产区"),
-        sub: pk === "海外" ? "海外原产进口陶瓷与岩板品牌" : "外省主要陶瓷产区",
         isProv: true,
         items: provMap[pk]
       });
@@ -1334,37 +1706,61 @@ mark.hl {
     return sections;
   }
 
-  function renderCardHTML(it, regex) {
-    var tm = TIER_META[it.tier] || TIER_META["三线"];
-    var brands = Array.isArray(it.brands) ? it.brands : [];
-    var brandPills = "";
-    for (var i = 0; i < brands.length; i++) {
-      brandPills += '<span class="brand-pill">' + highlightText(brands[i], regex) + "</span>";
+  function shouldAutoExpandBrands(brands, tokens) {
+    if (!tokens.length || brands.length <= BRAND_COLLAPSE_LIMIT) return false;
+    for (var i = BRAND_COLLAPSE_LIMIT; i < brands.length; i++) {
+      var lower = brands[i].toLowerCase();
+      for (var t = 0; t < tokens.length; t++) {
+        if (lower.indexOf(tokens[t]) !== -1) return true;
+      }
     }
+    return false;
+  }
 
+  function renderBrandsPillsHTML(it, regex, tokens) {
+    var brands = Array.isArray(it.brands) ? it.brands : [];
+    var isExpanded = !!expandedBrandCards[it.id] || shouldAutoExpandBrands(brands, tokens);
+    var limit = isExpanded ? brands.length : Math.min(brands.length, BRAND_COLLAPSE_LIMIT);
+    var html = "";
+    for (var i = 0; i < limit; i++) {
+      html += '<span class="brand-pill">' + hl(brands[i], regex) + "</span>";
+    }
+    if (brands.length > BRAND_COLLAPSE_LIMIT) {
+      if (isExpanded) {
+        html += '<button type="button" class="brand-more-btn" data-toggle-brands="' + escapeHtml(it.id) + '">收起</button>';
+      } else {
+        var hiddenCount = brands.length - BRAND_COLLAPSE_LIMIT;
+        html += '<button type="button" class="brand-more-btn" data-toggle-brands="' + escapeHtml(it.id) + '">+' + hiddenCount + "展开</button>";
+      }
+    }
+    return html;
+  }
+
+  function renderCardHTML(it, regex, tokens) {
+    var tm = TIER_META[it.tier] || TIER_META["三线"];
     var codeHtml = "";
     if (it.originCode) {
       codeHtml =
         '<div class="code-line">' +
-        '<span class="code-label">识别码</span>' +
-        "<span>" + highlightText(it.originCode, regex) + "</span>" +
+          '<span class="code-icon" aria-hidden="true">📦</span>' +
+          '<span>产地码：<span class="code-val">' + hl(it.originCode, regex) + "</span></span>" +
         "</div>";
     }
 
     return (
       '<article class="card" data-id="' + escapeHtml(it.id) + '">' +
         '<div class="card-top">' +
-          '<div class="group-name">' + highlightText(it.group, regex) + "</div>" +
-          '<div class="card-actions">' +
-            '<span class="tier-badge ' + tm.cls + '">' + escapeHtml(it.tier) + "</span>" +
-            '<button type="button" class="copy-btn" data-copy-id="' + escapeHtml(it.id) + '">复制</button>' +
+          '<div class="card-title-wrap">' +
+            '<span class="tier-badge ' + tm.cls + '">' + escapeHtml(tm.short) + "</span>" +
+            '<h3 class="group-name">' + hl(it.group, regex) + "</h3>" +
           "</div>" +
+          '<button type="button" class="copy-btn" data-copy-id="' + escapeHtml(it.id) + '">复制</button>' +
         "</div>" +
-        '<div class="brands-wrap">' + brandPills + "</div>" +
+        '<div class="brands-wrap" data-brands-for="' + escapeHtml(it.id) + '">' + renderBrandsPillsHTML(it, regex, tokens) + "</div>" +
         '<div class="origin-box">' +
           '<div class="origin-line">' +
-            '<span class="region-tag">' + highlightText(it.primaryRegion || "其他", regex) + "</span>" +
-            '<span class="origin-text">' + highlightText(it.originText || "", regex) + "</span>" +
+            '<span class="origin-pin" aria-hidden="true">📍</span>' +
+            '<span class="origin-text">' + hl(it.originText || it.primaryRegion || "", regex) + "</span>" +
           "</div>" +
           codeHtml +
         "</div>" +
@@ -1372,31 +1768,135 @@ mark.hl {
     );
   }
 
+  var COPY_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+
   function renderListRowHTML(it, regex) {
     var tm = TIER_META[it.tier] || TIER_META["三线"];
-    var brandsStr = (Array.isArray(it.brands) ? it.brands : []).join(" · ");
-    var codeSpan = it.originCode
-      ? '<span class="lr-code">' + highlightText(it.originCode, regex) + "</span>"
+    var brands = Array.isArray(it.brands) ? it.brands : [];
+    var brandsStr = brands.join(" · ");
+    var originStr = it.originText || it.primaryRegion || "";
+    var codeMobile = it.originCode
+      ? '<div class="code-line"><span class="code-icon" aria-hidden="true">📦</span><span>产地码：<span class="code-val">' + hl(it.originCode, regex) + "</span></span></div>"
+      : "";
+    var codeDesktop = it.originCode
+      ? '<div class="lrd-code">📦 ' + hl(it.originCode, regex) + "</div>"
       : "";
 
+    var detailPills = "";
+    for (var i = 0; i < brands.length; i++) {
+      detailPills += '<span class="brand-pill">' + hl(brands[i], regex) + "</span>";
+    }
+
     return (
-      '<div class="list-row" data-id="' + escapeHtml(it.id) + '">' +
-        '<div class="lr-tier"><span class="tier-badge ' + tm.cls + '">' + escapeHtml(it.tier) + "</span></div>" +
-        '<div class="lr-group">' + highlightText(it.group, regex) + "</div>" +
-        '<div class="lr-brands">' + highlightText(brandsStr, regex) + "</div>" +
-        '<div class="lr-origin">' +
-          '<span class="region-tag">' + highlightText(it.primaryRegion || "其他", regex) + "</span> " +
-          highlightText(it.originText || "", regex) +
-          codeSpan +
+      '<div class="list-row" data-row-id="' + escapeHtml(it.id) + '">' +
+        '<div class="lr-mobile-top">' +
+          '<span class="tier-badge ' + tm.cls + '">' + escapeHtml(tm.short) + "</span>" +
+          '<span class="lr-title">' + hl(it.group, regex) + "</span>" +
+          '<button type="button" class="copy-icon-btn" data-copy-id="' + escapeHtml(it.id) + '" aria-label="复制" title="复制">' + COPY_ICON_SVG + "</button>" +
         "</div>" +
-        '<div class="lr-action"><button type="button" class="copy-btn" data-copy-id="' + escapeHtml(it.id) + '">复制</button></div>' +
+        '<div class="lr-mobile-sub">' +
+          '<span class="lr-sub-brands">' + hl(brandsStr, regex) + "</span>" +
+          '<span class="lr-sub-sep">｜</span>' +
+          "<span>📍 " + hl(originStr, regex) + "</span>" +
+        "</div>" +
+        '<div class="lr-expand-detail">' +
+          '<div class="brands-wrap">' + detailPills + "</div>" +
+          '<div class="origin-line"><span class="origin-pin" aria-hidden="true">📍</span><span class="origin-text">' + hl(originStr, regex) + "</span></div>" +
+          codeMobile +
+        "</div>" +
+        '<div class="lr-desktop-cols">' +
+          '<div><span class="tier-badge ' + tm.cls + '">' + escapeHtml(tm.short) + "</span></div>" +
+          '<div class="lrd-group">' + hl(it.group, regex) + "</div>" +
+          '<div class="lrd-brands">' + hl(brandsStr, regex) + "</div>" +
+          '<div class="lrd-origin">📍 ' + hl(originStr, regex) + codeDesktop + "</div>" +
+          '<div class="lrd-action"><button type="button" class="copy-btn" data-copy-id="' + escapeHtml(it.id) + '">复制</button></div>' +
+        "</div>" +
       "</div>"
     );
   }
 
-  function renderDirectory() {
-    syncControlsUI();
+  function updateLoadMoreUI() {
+    var remaining = renderState.totalItems - renderState.renderedCount;
+    if (renderState.totalItems === 0) {
+      loadMoreWrap.innerHTML = "";
+      return;
+    }
+    if (remaining > 0) {
+      loadMoreWrap.innerHTML =
+        '<button type="button" class="load-more-btn" id="load-more-btn">加载更多（剩余 ' + remaining + " 家）</button>";
+    } else {
+      loadMoreWrap.innerHTML =
+        '<span class="load-done-text">已加载全部 ' + renderState.totalItems + " 家企业</span>";
+    }
+  }
 
+  function appendNextBatch(limit) {
+    var count = 0;
+    var sections = renderState.sections;
+    var regex = renderState.regex;
+    var tokens = renderState.tokens;
+
+    while (count < limit && renderState.secIdx < sections.length) {
+      var sec = sections[renderState.secIdx];
+
+      if (renderState.itemIdx === 0) {
+        var secBrands = 0;
+        for (var b = 0; b < sec.items.length; b++) {
+          secBrands += Array.isArray(sec.items[b].brands) ? sec.items[b].brands.length : 0;
+        }
+        var secEl = document.createElement("section");
+        secEl.className = "dir-section";
+        secEl.innerHTML =
+          '<div class="section-header' + (sec.isProv ? " prov-header" : "") + '">' +
+            '<h2 class="section-title">' + escapeHtml(sec.title) + "</h2>" +
+            '<span class="section-count">' + sec.items.length + "家 · " + secBrands + "品牌</span>" +
+          "</div>";
+
+        var container = document.createElement("div");
+        if (state.view === "card") {
+          container.className = "card-grid";
+        } else {
+          container.className = "compact-list";
+          container.innerHTML =
+            '<div class="list-head">' +
+              "<div>梯队</div><div>企业 / 集团</div><div>旗下品牌</div><div>生产基地与产地</div><div style=\"text-align:right\">操作</div>" +
+            "</div>";
+        }
+        secEl.appendChild(container);
+        directoryEl.appendChild(secEl);
+        renderState.activeContainer = container;
+      }
+
+      var endIdx = Math.min(sec.items.length, renderState.itemIdx + (limit - count));
+      var chunk = [];
+      for (var i = renderState.itemIdx; i < endIdx; i++) {
+        if (state.view === "card") {
+          chunk.push(renderCardHTML(sec.items[i], regex, tokens));
+        } else {
+          chunk.push(renderListRowHTML(sec.items[i], regex));
+        }
+      }
+
+      if (chunk.length && renderState.activeContainer) {
+        renderState.activeContainer.insertAdjacentHTML("beforeend", chunk.join(""));
+      }
+
+      var added = endIdx - renderState.itemIdx;
+      count += added;
+      renderState.renderedCount += added;
+      renderState.itemIdx = endIdx;
+
+      if (renderState.itemIdx >= sec.items.length) {
+        renderState.secIdx++;
+        renderState.itemIdx = 0;
+        renderState.activeContainer = null;
+      }
+    }
+
+    updateLoadMoreUI();
+  }
+
+  function renderDirectory() {
     var q = state.query.trim().toLowerCase();
     var tokens = q ? q.split(/\s+/).filter(Boolean) : [];
     var regex = buildHighlighter(tokens);
@@ -1407,75 +1907,39 @@ mark.hl {
       brandCount += Array.isArray(filtered[i].brands) ? filtered[i].brands.length : 0;
     }
 
-    statusTextEl.innerHTML =
-      "当前显示 <strong>" + filtered.length + "</strong> 家企业 · <strong>" + brandCount + "</strong> 个品牌";
+    syncHeaderUI(filtered.length);
+    statusTextEl.innerHTML = "显示 <strong>" + filtered.length + "</strong> 家企业 · <strong>" + brandCount + "</strong> 个品牌";
+
+    directoryEl.innerHTML = "";
+    renderState.sections = [];
+    renderState.secIdx = 0;
+    renderState.itemIdx = 0;
+    renderState.totalItems = filtered.length;
+    renderState.renderedCount = 0;
+    renderState.regex = regex;
+    renderState.tokens = tokens;
+    renderState.activeContainer = null;
 
     if (filtered.length === 0) {
+      loadMoreWrap.innerHTML = "";
       directoryEl.innerHTML =
         '<div class="empty-state">' +
           "<h3>未找到匹配的品牌或产区</h3>" +
-          "<p>可尝试缩短关键词，或重置当前产区/梯队筛选条件</p>" +
+          "<p>可尝试缩短关键词，或重置当前筛选条件</p>" +
           '<button type="button" class="empty-action" id="empty-reset">显示全部企业</button>' +
         "</div>";
       var emptyReset = document.getElementById("empty-reset");
       if (emptyReset) {
-        emptyReset.addEventListener("click", resetFilters);
+        emptyReset.addEventListener("click", resetAllFilters);
       }
       return;
     }
 
-    var sections = groupItems(filtered);
-    var parts = [];
-
-    for (var s = 0; s < sections.length; s++) {
-      var sec = sections[s];
-      var secBrands = 0;
-      for (var b = 0; b < sec.items.length; b++) {
-        secBrands += Array.isArray(sec.items[b].brands) ? sec.items[b].brands.length : 0;
-      }
-
-      parts.push('<section class="dir-section">');
-      parts.push(
-        '<div class="section-header' + (sec.isProv ? " prov-header" : "") + '">' +
-          '<div class="section-title-group">' +
-            '<h2 class="section-title">' + escapeHtml(sec.title) + "</h2>" +
-            '<span class="section-sub">' + escapeHtml(sec.sub) + "</span>" +
-          "</div>" +
-          '<span class="section-count">' + sec.items.length + " 家 · " + secBrands + " 品牌</span>" +
-        "</div>"
-      );
-
-      if (state.view === "card") {
-        parts.push('<div class="card-grid">');
-        for (var c = 0; c < sec.items.length; c++) {
-          parts.push(renderCardHTML(sec.items[c], regex));
-        }
-        parts.push("</div>");
-      } else {
-        parts.push('<div class="compact-list">');
-        parts.push(
-          '<div class="list-head">' +
-            "<div>梯队</div>" +
-            "<div>企业 / 集团</div>" +
-            "<div>旗下品牌</div>" +
-            "<div>生产基地与产地</div>" +
-            '<div style="text-align:right">操作</div>' +
-          "</div>"
-        );
-        for (var l = 0; l < sec.items.length; l++) {
-          parts.push(renderListRowHTML(sec.items[l], regex));
-        }
-        parts.push("</div>");
-      }
-
-      parts.push("</section>");
-    }
-
-    directoryEl.innerHTML = parts.join("");
+    renderState.sections = groupItems(filtered);
+    appendNextBatch(BATCH_SIZE);
   }
 
-  function resetFilters() {
-    state.tab = "all";
+  function resetAllFilters() {
     state.tier = "all";
     state.region = "all";
     state.query = "";
@@ -1483,7 +1947,7 @@ mark.hl {
     renderDirectory();
   }
 
-  // Toast helper
+  // Toast & Copy
   var toastTimer = null;
   function showToast(msg) {
     toastEl.textContent = msg || "已复制";
@@ -1491,7 +1955,26 @@ mark.hl {
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function () {
       toastEl.classList.remove("show");
-    }, 1800);
+    }, 1700);
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    try {
+      document.execCommand("copy");
+      showToast("已复制");
+    } catch (e) {
+      showToast("复制失败，请长按手动复制");
+    }
+    document.body.removeChild(ta);
   }
 
   function copyText(text) {
@@ -1506,28 +1989,12 @@ mark.hl {
     }
   }
 
-  function fallbackCopy(text) {
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand("copy");
-      showToast("已复制");
-    } catch (e) {
-      showToast("复制失败，请手动复制");
-    }
-    document.body.removeChild(ta);
-  }
-
   // Event Listeners
   var searchDebounce = null;
   searchInput.addEventListener("input", function () {
     state.query = searchInput.value;
     if (searchDebounce) clearTimeout(searchDebounce);
-    searchDebounce = setTimeout(renderDirectory, 60);
+    searchDebounce = setTimeout(renderDirectory, 50);
   });
 
   searchClear.addEventListener("click", function () {
@@ -1537,22 +2004,7 @@ mark.hl {
     renderDirectory();
   });
 
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "/" && document.activeElement !== searchInput) {
-      e.preventDefault();
-      searchInput.focus();
-    } else if (e.key === "Escape" && document.activeElement === searchInput) {
-      if (state.query) {
-        state.query = "";
-        searchInput.value = "";
-        renderDirectory();
-      } else {
-        searchInput.blur();
-      }
-    }
-  });
-
-  document.querySelector(".view-toggle").addEventListener("click", function (e) {
+  viewToggleEl.addEventListener("click", function (e) {
     var btn = e.target.closest(".view-btn");
     if (!btn) return;
     var nextView = btn.getAttribute("data-view");
@@ -1563,71 +2015,159 @@ mark.hl {
     }
   });
 
-  primaryTabsEl.addEventListener("click", function (e) {
-    var btn = e.target.closest(".tab-btn");
-    if (!btn) return;
-    var nextTab = btn.getAttribute("data-tab");
-    if (!nextTab) return;
-    state.tab = nextTab;
+  openFilterBtn.addEventListener("click", openSheet);
+  sheetBackdrop.addEventListener("click", closeSheet);
+  sheetCloseBtn.addEventListener("click", closeSheet);
+
+  sheetResetBtn.addEventListener("click", function () {
+    state.tier = "all";
     state.region = "all";
-    if (nextTab !== "tier" && nextTab !== "guangdong") {
-      state.tier = "all";
-    }
+    closeSheet();
     renderDirectory();
   });
 
-  tierSubbarEl.addEventListener("click", function (e) {
-    var btn = e.target.closest(".tier-pill");
+  sheetTierGrid.addEventListener("click", function (e) {
+    var btn = e.target.closest(".sheet-opt");
     if (!btn) return;
-    state.tier = btn.getAttribute("data-tier") || "all";
+    state.tier = btn.getAttribute("data-sheet-tier") || "all";
+    closeSheet();
     renderDirectory();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
-  regionStripEl.addEventListener("click", function (e) {
-    var chip = e.target.closest(".region-chip");
+  sheetRegionGrid.addEventListener("click", function (e) {
+    var btn = e.target.closest(".sheet-opt");
+    if (!btn) return;
+    state.region = btn.getAttribute("data-sheet-region") || "all";
+    closeSheet();
+    renderDirectory();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  quickStripEl.addEventListener("click", function (e) {
+    var chip = e.target.closest(".q-chip");
     if (!chip) return;
-    var reg = chip.getAttribute("data-region") || "all";
-    state.region = reg;
-    if (reg === "广东") {
-      state.tab = "guangdong";
-    } else if (reg === "all") {
-      if (state.tab === "guangdong" || state.tab === "other") {
-        state.tab = "all";
-      }
-    } else {
-      state.tab = "other";
+    var qv = chip.getAttribute("data-quick");
+    if (qv === "more") {
+      openSheet();
+      return;
+    }
+    if (qv === "all") {
       state.tier = "all";
+      state.region = "all";
+    } else if (qv && qv.indexOf("region:") === 0) {
+      state.region = qv.slice(7);
+      state.tier = "all";
+    } else if (qv && qv.indexOf("tier:") === 0) {
+      state.tier = qv.slice(5);
+      state.region = "all";
+    }
+    renderDirectory();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  activeTagsEl.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-clear]");
+    if (!btn) return;
+    var which = btn.getAttribute("data-clear");
+    if (which === "tier") state.tier = "all";
+    else if (which === "region") state.region = "all";
+    else if (which === "all") {
+      state.tier = "all";
+      state.region = "all";
+      state.query = "";
+      searchInput.value = "";
     }
     renderDirectory();
   });
-
-  resetBtn.addEventListener("click", resetFilters);
 
   directoryEl.addEventListener("click", function (e) {
-    var btn = e.target.closest(".copy-btn");
-    if (!btn) return;
-    var id = btn.getAttribute("data-copy-id");
-    var item = ITEM_BY_ID[id];
-    if (!item) return;
-    var brandsText = Array.isArray(item.brands) ? item.brands.join("、") : "";
-    var originPart = item.originText || item.primaryRegion || "";
-    if (item.originCode) {
-      originPart += "（识别码：" + item.originCode + "）";
+    // Copy button
+    var copyBtn = e.target.closest("[data-copy-id]");
+    if (copyBtn) {
+      e.stopPropagation();
+      var cid = copyBtn.getAttribute("data-copy-id");
+      var item = ITEM_BY_ID[cid];
+      if (!item) return;
+      var brandsText = Array.isArray(item.brands) ? item.brands.join("、") : "";
+      var originPart = item.originText || item.primaryRegion || "";
+      if (item.originCode) {
+        originPart += "（产地码：" + item.originCode + "）";
+      }
+      copyText(item.group + "｜品牌：" + brandsText + "｜产地：" + originPart);
+      return;
     }
-    var payload = item.group + "｜品牌：" + brandsText + "｜产地：" + originPart;
-    copyText(payload);
+
+    // +N展开 / 收起 button in card view
+    var toggleBtn = e.target.closest("[data-toggle-brands]");
+    if (toggleBtn) {
+      e.stopPropagation();
+      var bid = toggleBtn.getAttribute("data-toggle-brands");
+      var bItem = ITEM_BY_ID[bid];
+      if (!bItem) return;
+      expandedBrandCards[bid] = !expandedBrandCards[bid];
+      var wrap = directoryEl.querySelector('[data-brands-for="' + bid + '"]');
+      if (wrap) {
+        wrap.innerHTML = renderBrandsPillsHTML(bItem, renderState.regex, renderState.tokens);
+      }
+      return;
+    }
+
+    // Compact list row expand/collapse on mobile
+    var listRow = e.target.closest(".list-row");
+    if (listRow && window.innerWidth < 768) {
+      listRow.classList.toggle("expanded");
+    }
   });
 
+  loadMoreWrap.addEventListener("click", function (e) {
+    var btn = e.target.closest("#load-more-btn");
+    if (!btn) return;
+    appendNextBatch(BATCH_SIZE);
+  });
+
+  // IntersectionObserver for smooth progressive loading
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting && renderState.renderedCount < renderState.totalItems) {
+          appendNextBatch(BATCH_SIZE);
+        }
+      }
+    }, { rootMargin: "360px 0px" });
+    io.observe(loadSentinel);
+  }
+
+  // Scroll back-to-top (> 400px)
   window.addEventListener("scroll", function () {
-    backTopBtn.classList.toggle("show", window.scrollY > 360);
+    backTopBtn.classList.toggle("show", window.scrollY > 400);
   }, { passive: true });
 
   backTopBtn.addEventListener("click", function () {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
+  // Keyboard shortcuts
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      if (filterSheet.classList.contains("open")) {
+        closeSheet();
+      } else if (document.activeElement === searchInput) {
+        if (state.query) {
+          state.query = "";
+          searchInput.value = "";
+          renderDirectory();
+        } else {
+          searchInput.blur();
+        }
+      }
+    } else if (e.key === "/" && document.activeElement !== searchInput && !filterSheet.classList.contains("open")) {
+      e.preventDefault();
+      searchInput.focus();
+    }
+  });
+
   // Initial render
-  renderRegionStrip();
   renderDirectory();
 })();
 </script>
