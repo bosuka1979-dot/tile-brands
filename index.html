@@ -1402,6 +1402,12 @@ mark.hl {
   var TIER_COUNTS = Object.create(null);
   var TOTAL_BRANDS = 0;
 
+  var NORM_SEARCH_RE = /[&＆\-_·•.\/\s()（）]+/g;
+  function normalizeSearch(str) {
+    if (!str) return "";
+    return String(str).toLowerCase().replace(NORM_SEARCH_RE, "");
+  }
+
   for (var i = 0; i < ITEMS.length; i++) {
     var it = ITEMS[i];
     ITEM_BY_ID[it.id] = it;
@@ -1414,7 +1420,7 @@ mark.hl {
     var tr = it.tier || "三线";
     TIER_COUNTS[tr] = (TIER_COUNTS[tr] || 0) + 1;
 
-    it._search = (
+    var rawSearch = (
       (it.group || "") + " " +
       brands.join(" ") + " " +
       pr + " " +
@@ -1423,6 +1429,8 @@ mark.hl {
       (it.originCode || "") + " " +
       tr
     ).toLowerCase();
+    it._search = rawSearch;
+    it._normSearch = normalizeSearch(rawSearch);
   }
 
   // Build ordered region list (广东 first, then by count desc, 其他 last)
@@ -1511,14 +1519,55 @@ mark.hl {
 
   function buildHighlighter(tokens) {
     if (!tokens.length) return null;
-    var parts = tokens.map(escapeRegex).sort(function (a, b) { return b.length - a.length; });
+    var exactParts = [];
+    var flexParts = [];
+    var seen = Object.create(null);
+    var sorted = tokens.slice().sort(function (a, b) { return b.length - a.length; });
+    for (var i = 0; i < sorted.length; i++) {
+      var tok = sorted[i];
+      var esc = escapeRegex(tok);
+      if (esc && !seen[esc]) {
+        seen[esc] = true;
+        exactParts.push(esc);
+      }
+      var norm = normalizeSearch(tok);
+      if (norm.length >= 2 && norm.length <= 24) {
+        var chars = Array.from(norm);
+        var flex = chars.map(escapeRegex).join("[&＆\\-_·•.\\/\\s()（）]*");
+        if (flex && !seen[flex]) {
+          seen[flex] = true;
+          flexParts.push(flex);
+        }
+      }
+    }
+    var parts = exactParts.concat(flexParts);
+    if (!parts.length) return null;
     return new RegExp("(" + parts.join("|") + ")", "gi");
   }
 
   function hl(text, regex) {
     if (!text) return "";
-    if (!regex) return escapeHtml(text);
-    return escapeHtml(text).replace(regex, '<mark class="hl">$1</mark>');
+    var str = String(text);
+    if (!regex) return escapeHtml(str);
+    regex.lastIndex = 0;
+    var out = "";
+    var last = 0;
+    var m;
+    while ((m = regex.exec(str)) !== null) {
+      if (m[0].length === 0) {
+        regex.lastIndex++;
+        continue;
+      }
+      if (m.index > last) {
+        out += escapeHtml(str.slice(last, m.index));
+      }
+      out += '<mark class="hl">' + escapeHtml(m[0]) + "</mark>";
+      last = m.index + m[0].length;
+    }
+    if (last < str.length) {
+      out += escapeHtml(str.slice(last));
+    }
+    return out;
   }
 
   function getActiveFilterCount() {
@@ -1613,6 +1662,10 @@ mark.hl {
   }
 
   function getFilteredItems(tokens) {
+    var normTokens = [];
+    for (var nt = 0; nt < tokens.length; nt++) {
+      normTokens.push(normalizeSearch(tokens[nt]));
+    }
     var out = [];
     for (var i = 0; i < ITEMS.length; i++) {
       var it = ITEMS[i];
@@ -1620,9 +1673,12 @@ mark.hl {
       if (state.tier !== "all" && it.tier !== state.tier) continue;
       if (tokens.length > 0) {
         var hay = it._search;
+        var normHay = it._normSearch;
         var ok = true;
         for (var t = 0; t < tokens.length; t++) {
-          if (hay.indexOf(tokens[t]) === -1) {
+          var term = tokens[t];
+          var normTerm = normTokens[t];
+          if (hay.indexOf(term) === -1 && (!normTerm || normHay.indexOf(normTerm) === -1)) {
             ok = false;
             break;
           }
@@ -1710,8 +1766,10 @@ mark.hl {
     if (!tokens.length || brands.length <= BRAND_COLLAPSE_LIMIT) return false;
     for (var i = BRAND_COLLAPSE_LIMIT; i < brands.length; i++) {
       var lower = brands[i].toLowerCase();
+      var norm = normalizeSearch(lower);
       for (var t = 0; t < tokens.length; t++) {
-        if (lower.indexOf(tokens[t]) !== -1) return true;
+        var normTerm = normalizeSearch(tokens[t]);
+        if (lower.indexOf(tokens[t]) !== -1 || (normTerm && norm.indexOf(normTerm) !== -1)) return true;
       }
     }
     return false;
